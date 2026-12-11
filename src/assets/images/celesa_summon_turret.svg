@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#2b1924"/>
+      <stop offset="55%" stop-color="#14111a"/>
+      <stop offset="100%" stop-color="#09080d"/>
+    </radialGradient>
+    <linearGradient id="armorDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#475063"/>
+      <stop offset="50%" stop-color="#262c38"/>
+      <stop offset="100%" stop-color="#141821"/>
+    </linearGradient>
+    <linearGradient id="armorCrimson" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c22945"/>
+      <stop offset="55%" stop-color="#8b172d"/>
+      <stop offset="100%" stop-color="#4a0b17"/>
+    </linearGradient>
+    <linearGradient id="gunMetal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c8596"/>
+      <stop offset="45%" stop-color="#3c4352"/>
+      <stop offset="100%" stop-color="#1b1f29"/>
+    </linearGradient>
+    <radialGradient id="muzzleGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4c4" stop-opacity="1"/>
+      <stop offset="35%" stop-color="#ff9d2e" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ff4800" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amberSensor" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffdd6b"/>
+      <stop offset="50%" stop-color="#ff9900"/>
+      <stop offset="100%" stop-color="#ff5500"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- Tactical floor grid & shadow -->
+  <ellipse cx="256" cy="434" rx="160" ry="30" fill="#040407" opacity="0.85"/>
+  <path d="M52 436 H460 M96 404 H416 M140 468 H372" stroke="#f59e0b" stroke-opacity="0.16" stroke-width="1.5"/>
+  <circle cx="256" cy="240" r="188" stroke="#dc2626" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="10 8"/>
+  <circle cx="256" cy="240" r="158" stroke="#f59e0b" stroke-opacity="0.12" stroke-width="1"/>
+
+  <!-- Back tripod leg -->
+  <path d="M242 292 L256 382 L270 292 Z" fill="#181c24" stroke="#475063" stroke-width="3"/>
+  <rect x="234" y="376" width="44" height="16" rx="3" fill="#272e3b" stroke="#64748b" stroke-width="2"/>
+
+  <!-- Left & Right heavy armored tripod legs -->
+  <path d="M214 282 L120 416 L154 424 L236 298 Z" fill="url(#armorDark)" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M298 282 L392 416 L358 424 L276 298 Z" fill="url(#armorDark)" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Hydraulic pistons -->
+  <line x1="176" y1="336" x2="226" y2="298" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+  <line x1="336" y1="336" x2="286" y2="298" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+  <!-- Foot pads -->
+  <path d="M98 422 L162 414 L168 432 L92 436 Z" fill="#1f2530" stroke="#94a3b8" stroke-width="2.5"/>
+  <path d="M414 422 L350 414 L344 432 L420 436 Z" fill="#1f2530" stroke="#94a3b8" stroke-width="2.5"/>
+
+  <!-- Pedestal swivel ring -->
+  <rect x="206" y="264" width="100" height="32" rx="6" fill="url(#armorDark)" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="220" y="272" width="72" height="12" rx="2" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+
+  <!-- Ammo drum & feed chute -->
+  <rect x="148" y="206" width="66" height="58" rx="8" fill="#1e2430" stroke="#64748b" stroke-width="3"/>
+  <path d="M160 220 H202 M160 232 H202 M160 244 H202" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Turret Main Armored Hull -->
+  <path d="M174 176 L236 144 H324 L356 196 L332 256 H192 L168 214 Z" fill="url(#armorDark)" stroke="#94a3b8" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Crimson Imperial Crest Plate -->
+  <path d="M190 176 L238 152 H310 L328 188 L296 232 H198 Z" fill="url(#armorCrimson)" stroke="#fda4af" stroke-opacity="0.5" stroke-width="2"/>
+  <path d="M214 186 L256 172 L288 186 L278 210 H224 Z" fill="#1b1218" stroke="#f59e0b" stroke-width="2"/>
+
+  <!-- Radar dish / targeting mast -->
+  <rect x="208" y="106" width="16" height="44" fill="#334155" stroke="#94a3b8" stroke-width="2.5"/>
+  <path d="M188 104 Q216 74 248 102 L236 122 Q216 108 198 122 Z" fill="url(#armorDark)" stroke="#cbd5e1" stroke-width="2.5"/>
+  <line x1="216" y1="88" x2="216" y2="62" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="216" cy="58" r="5" fill="#fbbf24"/>
+
+  <!-- Optic Sensor Pod -->
+  <rect x="240" y="122" width="54" height="28" rx="4" fill="#111827" stroke="#94a3b8" stroke-width="2.5"/>
+  <rect x="250" y="130" width="34" height="12" rx="3" fill="url(#amberSensor)"/>
+  <circle cx="274" cy="136" r="4" fill="#fffbeb"/>
+
+  <!-- Twin Rotary Autocannon Barrels -->
+  <g transform="translate(298, 174)">
+    <rect x="0" y="0" width="136" height="18" rx="3" fill="url(#gunMetal)" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="6" y="28" width="142" height="18" rx="3" fill="url(#gunMetal)" stroke="#cbd5e1" stroke-width="2"/>
+    <!-- Cooling shrouds -->
+    <rect x="14" y="-4" width="66" height="26" rx="2" fill="#272e3b" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="18" y="24" width="72" height="26" rx="2" fill="#272e3b" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="30" y1="0" x2="30" y2="18" stroke="#0f172a" stroke-width="3"/>
+    <line x1="48" y1="0" x2="48" y2="18" stroke="#0f172a" stroke-width="3"/>
+    <line x1="66" y1="0" x2="66" y2="18" stroke="#0f172a" stroke-width="3"/>
+    <line x1="34" y1="28" x2="34" y2="46" stroke="#0f172a" stroke-width="3"/>
+    <line x1="52" y1="28" x2="52" y2="46" stroke="#0f172a" stroke-width="3"/>
+    <line x1="70" y1="28" x2="70" y2="46" stroke="#0f172a" stroke-width="3"/>
+    <!-- Muzzle flash glow -->
+    <circle cx="144" cy="9" r="24" fill="url(#muzzleGlow)"/>
+    <circle cx="152" cy="37" r="30" fill="url(#muzzleGlow)"/>
+    <path d="M148 37 L190 32 L162 41 L188 47 L148 41 Z" fill="#fef08a"/>
+  </g>
+</svg>

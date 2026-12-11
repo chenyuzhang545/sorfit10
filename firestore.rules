@@ -1,0 +1,123 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Shared Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidStageRecordItem(item) {
+      return item is map
+        && item.keys().hasAll(['stageIndex', 'stageId', 'stageName', 'rounds', 'cleared'])
+        && item.keys().hasOnly(['stageIndex', 'stageId', 'stageName', 'rounds', 'cleared'])
+        && item.stageIndex is int
+        && item.stageIndex >= 0
+        && item.stageIndex <= 30
+        && item.stageId is string
+        && item.stageId.size() >= 1
+        && item.stageId.size() <= 48
+        && item.stageName is string
+        && item.stageName.size() >= 1
+        && item.stageName.size() <= 32
+        && item.rounds is int
+        && item.rounds >= 1
+        && item.rounds <= 999
+        && item.cleared is bool;
+    }
+
+    function isValidAdventureLeaderboardEntry(data) {
+      return data.keys().hasAll([
+          'playerName',
+          'stagesCleared',
+          'totalStages',
+          'clearedAll',
+          'failuresCount',
+          'totalRounds',
+          'stageRoundRecords',
+          'usedCharacters',
+          'failedStageName',
+          'canRename',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'playerName',
+          'stagesCleared',
+          'totalStages',
+          'clearedAll',
+          'failuresCount',
+          'totalRounds',
+          'stageRoundRecords',
+          'usedCharacters',
+          'failedStageName',
+          'canRename',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.playerName is string
+        && data.playerName.size() >= 1
+        && data.playerName.size() <= 24
+        && data.totalStages is int
+        && data.totalStages >= 5
+        && data.totalStages <= 20
+        && data.stagesCleared is int
+        && data.stagesCleared >= 0
+        && data.stagesCleared <= data.totalStages
+        && data.clearedAll is bool
+        && (!data.clearedAll || data.stagesCleared == data.totalStages)
+        && data.failuresCount is int
+        && data.failuresCount >= 0
+        && data.failuresCount <= 99
+        && data.totalRounds is int
+        && data.totalRounds >= 0
+        && data.totalRounds <= 9999
+        && data.stageRoundRecords is list
+        && data.stageRoundRecords.size() <= 25
+        && (data.stageRoundRecords.size() == 0 || isValidStageRecordItem(data.stageRoundRecords[0]))
+        && data.usedCharacters is list
+        && data.usedCharacters.size() <= 32
+        && (data.usedCharacters.size() == 0 || (data.usedCharacters[0] is string && data.usedCharacters[0].size() >= 1 && data.usedCharacters[0].size() <= 32))
+        && data.failedStageName is string
+        && data.failedStageName.size() <= 32
+        && data.canRename is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Global Adventure Mode Leaderboard
+    match /adventureLeaderboard/{entryId} {
+      allow get: if isValidId(entryId) && existing().stagesCleared >= 0;
+      allow list: if existing().stagesCleared >= 0;
+
+      allow create: if isValidId(entryId)
+        && isValidAdventureLeaderboardEntry(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      // Only an auto-recorded mid-battle abort entry may be renamed once; all run stats & createdAt remain immutable.
+      allow update: if isValidId(entryId)
+        && isValidAdventureLeaderboardEntry(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['playerName', 'canRename', 'updatedAt'])
+        && existing().canRename == true
+        && incoming().canRename == false
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+
+      allow delete: if false;
+    }
+  }
+}

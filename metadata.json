@@ -1,0 +1,8 @@
+{
+  "name": "Remix 刃鳴決鬥 ",
+  "description": "平面卡牌對決遊戲，自訂左右角色出戰，運用各式策略決一勝負。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

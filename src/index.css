@@ -1,0 +1,822 @@
+@import "tailwindcss";
+@custom-variant phone-landscape (@media (orientation: landscape) and (max-height: 540px));
+
+@layer base {
+  :root {
+    --font-display: 'Noto Serif TC', Georgia, serif;
+    --font-sans: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b0e14;
+    color: #f4f1ea;
+    overflow-x: hidden;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  body {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbar for combat log & deck modal */
+.arena-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.arena-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 20, 28, 0.5);
+}
+
+.arena-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 168, 83, 0.35);
+  border-radius: 3px;
+}
+
+.arena-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 168, 83, 0.6);
+}
+
+/* Dynamic Scene Climate GPU-composited keyframes */
+@keyframes climate-rain-fall {
+  0% {
+    transform: translate3d(0, -18vh, 0) rotate(13deg);
+  }
+  100% {
+    transform: translate3d(-14vw, 118vh, 0) rotate(13deg);
+  }
+}
+
+@keyframes climate-storm-fall {
+  0% {
+    transform: translate3d(12vw, -22vh, 0) rotate(24deg);
+  }
+  100% {
+    transform: translate3d(-32vw, 122vh, 0) rotate(24deg);
+  }
+}
+
+@keyframes climate-gale-sweep {
+  0% {
+    transform: translate3d(115vw, -2vh, 0) scaleX(0.75);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  82% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-38vw, 10vh, 0) scaleX(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes climate-breeze-drift {
+  0% {
+    transform: translate3d(-15vw, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(115vw, 6vh, 0) rotate(6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes climate-mist-drift {
+  0% {
+    transform: translate3d(-8%, 0, 0) scale(1);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(8%, -1.5%, 0) scale(1.06);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(-8%, 0, 0) scale(1);
+    opacity: 0.22;
+  }
+}
+
+@keyframes climate-ripple-expand {
+  0% {
+    transform: scale(0.25) translate3d(0, 0, 0);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.4) translate3d(0, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes climate-lightning-flash {
+  0%, 82%, 100% {
+    opacity: 0;
+  }
+  83.5% {
+    opacity: 0.46;
+  }
+  85% {
+    opacity: 0.08;
+  }
+  86.6% {
+    opacity: 0.64;
+  }
+  89.5% {
+    opacity: 0;
+  }
+}
+
+@keyframes climate-sun-pulse {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.09) translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes climate-solar-ray-sway {
+  0%, 100% {
+    opacity: 0.16;
+    transform: rotate(-10deg) scaleY(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.36;
+    transform: rotate(-4deg) scaleY(1.08) translate3d(12px, 0, 0);
+  }
+}
+
+@keyframes climate-heat-shimmer {
+  0%, 100% {
+    opacity: 0.24;
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  50% {
+    opacity: 0.48;
+    transform: translate3d(0, -10px, 0) scaleY(1.14);
+  }
+}
+
+@keyframes climate-ember-rise {
+  0% {
+    transform: translate3d(0, 12vh, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(28px, -85vh, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes climate-moon-breathe {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.68;
+    transform: scale(1.08) translate3d(0, 4px, 0);
+  }
+}
+
+@keyframes climate-star-twinkle {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes climate-aurora-wave {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translate3d(-4%, 0, 0) skewX(-6deg);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translate3d(4%, -10px, 0) skewX(6deg);
+  }
+}
+
+@keyframes climate-eclipse-breathe {
+  0%, 100% {
+    opacity: 0.68;
+  }
+  50% {
+    opacity: 0.88;
+  }
+}
+
+@keyframes climate-chaos-shift {
+  0%, 100% {
+    opacity: 0.26;
+    transform: translate3d(-3%, 0, 0);
+  }
+  50% {
+    opacity: 0.52;
+    transform: translate3d(3%, 0, 0);
+  }
+}
+
+@keyframes climate-hud-cue-pulse {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.climate-rain-streak {
+  animation: climate-rain-fall linear infinite;
+  will-change: transform;
+}
+
+.climate-storm-streak {
+  animation: climate-storm-fall linear infinite;
+  will-change: transform;
+}
+
+.climate-gale-streak {
+  animation: climate-gale-sweep ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.climate-breeze-ribbon {
+  animation: climate-breeze-drift linear infinite;
+  will-change: transform, opacity;
+}
+
+.climate-mist-band {
+  animation: climate-mist-drift 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.climate-rain-ripple {
+  animation: climate-ripple-expand ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.climate-lightning-layer {
+  animation: climate-lightning-flash 6.8s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.climate-sun-glow {
+  animation: climate-sun-pulse 4.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.climate-solar-ray {
+  animation: climate-solar-ray-sway 6.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.climate-heat-shimmer {
+  animation: climate-heat-shimmer 3.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.climate-ember-particle {
+  animation: climate-ember-rise ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.climate-moon-glow {
+  animation: climate-moon-breathe 6.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.climate-star-dot {
+  animation: climate-star-twinkle ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.climate-aurora-ribbon {
+  animation: climate-aurora-wave 8.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.climate-eclipse-layer {
+  animation: climate-eclipse-breathe 5.5s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.climate-chaos-aura {
+  animation: climate-chaos-shift 5.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.climate-hud-accent-ring {
+  animation: climate-hud-cue-pulse 3.4s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@keyframes moon-circle-spin-cw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes moon-circle-spin-ccw {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes moon-circle-breathe {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.moon-circle-spin-cw {
+  animation: moon-circle-spin-cw 28s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.moon-circle-spin-ccw {
+  animation: moon-circle-spin-ccw 20s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.moon-circle-breathe {
+  animation: moon-circle-breathe 4.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes moon-circle-radiance {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(0.99);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.045);
+  }
+}
+
+.moon-circle-spin-fast {
+  animation: moon-circle-spin-cw 11s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.moon-circle-spin-ccw-fast {
+  animation: moon-circle-spin-ccw 8.5s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.moon-circle-radiance {
+  animation: moon-circle-radiance 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes combo-screen-shake {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  12% {
+    transform: translate3d(-7px, 4px, 0) rotate(-0.35deg);
+  }
+  26% {
+    transform: translate3d(8px, -4px, 0) rotate(0.35deg);
+  }
+  42% {
+    transform: translate3d(-6px, -3px, 0) rotate(-0.25deg);
+  }
+  58% {
+    transform: translate3d(6px, 3px, 0) rotate(0.2deg);
+  }
+  74% {
+    transform: translate3d(-4px, 2px, 0);
+  }
+  88% {
+    transform: translate3d(3px, -1px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-combo-shake {
+  animation: combo-screen-shake 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+}
+
+@keyframes sotetsu-earthshaker-quake {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  7% {
+    transform: translate3d(-14px, 10px, 0) rotate(-0.7deg) scale(1.012);
+  }
+  15% {
+    transform: translate3d(15px, -11px, 0) rotate(0.75deg) scale(1.01);
+  }
+  24% {
+    transform: translate3d(-13px, -8px, 0) rotate(-0.55deg);
+  }
+  33% {
+    transform: translate3d(12px, 9px, 0) rotate(0.5deg);
+  }
+  44% {
+    transform: translate3d(-10px, 6px, 0) rotate(-0.4deg);
+  }
+  56% {
+    transform: translate3d(9px, -6px, 0) rotate(0.3deg);
+  }
+  68% {
+    transform: translate3d(-6px, 4px, 0) rotate(-0.2deg);
+  }
+  80% {
+    transform: translate3d(5px, -3px, 0) rotate(0.1deg);
+  }
+  91% {
+    transform: translate3d(-3px, 2px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-sotetsu-quake {
+  animation: sotetsu-earthshaker-quake 1050ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+}
+
+@keyframes critical-hp-border-flash {
+  0%, 100% {
+    opacity: 0.55;
+    border-color: rgba(239, 68, 68, 0.65);
+    box-shadow:
+      0 0 0 1px rgba(239, 68, 68, 0.28),
+      0 0 8px rgba(220, 38, 38, 0.45);
+  }
+  45% {
+    opacity: 1;
+    border-color: rgba(254, 202, 202, 0.98);
+    box-shadow:
+      0 0 0 2px rgba(239, 68, 68, 0.78),
+      0 0 16px rgba(239, 68, 68, 0.95);
+  }
+}
+
+.critical-hp-bar-flash {
+  animation: critical-hp-border-flash 1.05s ease-in-out infinite;
+  will-change: opacity, box-shadow;
+}
+
+@keyframes critical-hp-screen-shake {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  15% {
+    transform: translate3d(-3px, 2px, 0) rotate(-0.15deg);
+  }
+  32% {
+    transform: translate3d(3px, -2px, 0) rotate(0.15deg);
+  }
+  50% {
+    transform: translate3d(-2.5px, -1.5px, 0) rotate(-0.1deg);
+  }
+  68% {
+    transform: translate3d(2px, 1.5px, 0) rotate(0.08deg);
+  }
+  84% {
+    transform: translate3d(-1px, 1px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-critical-hp-shake {
+  animation: critical-hp-screen-shake 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+}
+
+@keyframes critical-hp-tension-tremor {
+  0%, 82%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  85% {
+    transform: translate3d(-2px, 1px, 0);
+  }
+  88% {
+    transform: translate3d(2px, -1px, 0);
+  }
+  91% {
+    transform: translate3d(-1.5px, -1px, 0);
+  }
+  94% {
+    transform: translate3d(1.5px, 1px, 0);
+  }
+  97% {
+    transform: translate3d(-1px, 0, 0);
+  }
+}
+
+.animate-critical-hp-tremor {
+  animation: critical-hp-tension-tremor 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes climate-meteor-fall {
+  0% {
+    transform: translate3d(0, -14vh, 0) rotate(-32deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-44vw, 112vh, 0) rotate(-32deg);
+    opacity: 0;
+  }
+}
+
+.climate-meteor-streak {
+  animation-name: climate-meteor-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* 反世界 (Anti-World) Continuous Chaos Flow VFX */
+@keyframes antiworld-stream-flow-a {
+  0%, 100% {
+    transform: translate3d(-10%, -4%, 0) scale(1, 1.02) rotate(-1.5deg);
+    opacity: 0.48;
+  }
+  50% {
+    transform: translate3d(10%, 4%, 0) scale(1.08, 0.96) rotate(1.5deg);
+    opacity: 0.82;
+  }
+}
+
+@keyframes antiworld-stream-flow-b {
+  0%, 100% {
+    transform: translate3d(12%, 4%, 0) scale(1.06, 0.98) rotate(2deg);
+    opacity: 0.36;
+  }
+  50% {
+    transform: translate3d(-12%, -4%, 0) scale(0.98, 1.06) rotate(-2deg);
+    opacity: 0.74;
+  }
+}
+
+@keyframes antiworld-chaos-vortex-cw {
+  0% {
+    transform: translate3d(-50%, -50%, 0) rotate(0deg) scale(0.96);
+  }
+  50% {
+    transform: translate3d(-50%, -50%, 0) rotate(180deg) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) rotate(360deg) scale(0.96);
+  }
+}
+
+@keyframes antiworld-chaos-vortex-ccw {
+  0% {
+    transform: translate3d(-50%, -50%, 0) rotate(360deg) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-50%, -50%, 0) rotate(180deg) scale(0.94);
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) rotate(0deg) scale(1.04);
+  }
+}
+
+@keyframes antiworld-chaos-mote-drift {
+  0% {
+    transform: translate3d(-24px, 16px, 0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(42px, -38px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes antiworld-chaos-edge-pulse {
+  0%, 100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.antiworld-chaos-stream-a {
+  animation: antiworld-stream-flow-a 7.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.antiworld-chaos-stream-b {
+  animation: antiworld-stream-flow-b 9.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.antiworld-chaos-vortex-cw {
+  animation: antiworld-chaos-vortex-cw 18s linear infinite;
+  will-change: transform;
+}
+
+.antiworld-chaos-vortex-ccw {
+  animation: antiworld-chaos-vortex-ccw 13s linear infinite;
+  will-change: transform;
+}
+
+.antiworld-chaos-mote {
+  animation: antiworld-chaos-mote-drift linear infinite;
+  will-change: transform, opacity;
+}
+
+.antiworld-chaos-edge-pulse {
+  animation: antiworld-chaos-edge-pulse 3.6s ease-in-out infinite;
+  will-change: opacity;
+}
+
+/* Stage Theme CSS Atmospheric Animations & Smooth Crossfade Transitions */
+@keyframes stage-theme-snow-veil {
+  0%, 100% {
+    opacity: 0.42;
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  50% {
+    opacity: 0.68;
+    transform: translate3d(2.5%, 1.5%, 0) scale(1.03);
+  }
+}
+
+@keyframes stage-theme-leaf-canopy {
+  0%, 100% {
+    opacity: 0.36;
+    transform: translate3d(-1.5%, 0, 0) rotate(-1.2deg);
+  }
+  50% {
+    opacity: 0.62;
+    transform: translate3d(1.5%, -1%, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes stage-theme-sword-ripple-pulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.72) translate3d(0, 0, 0);
+  }
+  65% {
+    opacity: 0.28;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes stage-theme-sword-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-28%, 6%, 0) skewX(-24deg);
+  }
+  30% {
+    opacity: 0.36;
+  }
+  70% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(118%, -8%, 0) skewX(-24deg);
+  }
+}
+
+@keyframes stage-theme-ember-haze {
+  0%, 100% {
+    opacity: 0.38;
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  50% {
+    opacity: 0.66;
+    transform: translate3d(0, -14px, 0) scaleY(1.08);
+  }
+}
+
+@keyframes stage-theme-chrono-aura {
+  0%, 100% {
+    opacity: 0.34;
+    transform: rotate(0deg) scale(0.98);
+  }
+  50% {
+    opacity: 0.62;
+    transform: rotate(180deg) scale(1.04);
+  }
+}
+
+.stage-css-layer {
+  transition:
+    opacity 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 950ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.stage-theme-snow-veil {
+  animation: stage-theme-snow-veil 8.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.stage-theme-leaf-canopy {
+  animation: stage-theme-leaf-canopy 9.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.stage-theme-sword-ring {
+  animation: stage-theme-sword-ripple-pulse 4.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.stage-theme-sword-sweep {
+  animation: stage-theme-sword-sweep 7.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.stage-theme-ember-haze {
+  animation: stage-theme-ember-haze 5.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.stage-theme-chrono-aura {
+  animation: stage-theme-chrono-aura 18s linear infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+

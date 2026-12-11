@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "AdventureLeaderboardEntry": {
+      "title": "AdventureLeaderboardEntry",
+      "description": "Shared cross-device Adventure Mode leaderboard record.",
+      "type": "object",
+      "properties": {
+        "playerName": {
+          "type": "string",
+          "description": "Challenger display name (1 to 24 characters).",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "stagesCleared": {
+          "type": "integer",
+          "description": "Number of cleared adventure stages (0 to totalStages)."
+        },
+        "totalStages": {
+          "type": "integer",
+          "description": "Total stages in the adventure run (5 to 20)."
+        },
+        "clearedAll": {
+          "type": "boolean",
+          "description": "Whether all stages in the run were cleared."
+        },
+        "failuresCount": {
+          "type": "integer",
+          "description": "Total failed attempts during the run (0 to 99)."
+        },
+        "totalRounds": {
+          "type": "integer",
+          "description": "Cumulative battle rounds across stages (0 to 9999)."
+        },
+        "stageRoundRecords": {
+          "type": "array",
+          "description": "Per-stage round summary entries (up to 25 items)."
+        },
+        "usedCharacters": {
+          "type": "array",
+          "description": "Character IDs used during the run (up to 32 items)."
+        },
+        "failedStageName": {
+          "type": "string",
+          "description": "Stage name where the run ended if not cleared all (max 32 characters).",
+          "maxLength": 32
+        },
+        "canRename": {
+          "type": "boolean",
+          "description": "Whether an auto-recorded mid-battle abort entry may still be renamed once."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-verified creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-verified last update timestamp."
+        }
+      },
+      "required": [
+        "playerName",
+        "stagesCleared",
+        "totalStages",
+        "clearedAll",
+        "failuresCount",
+        "totalRounds",
+        "stageRoundRecords",
+        "usedCharacters",
+        "failedStageName",
+        "canRename",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/adventureLeaderboard/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/AdventureLeaderboardEntry"
+      },
+      "description": "Global Adventure Mode leaderboard entries shared across all devices and networks."
+    }
+  }
+}
